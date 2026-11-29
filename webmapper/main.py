@@ -12,7 +12,6 @@ from reports.reporter import Reporter
 from utils import MarginStdout
 from utils.url_validator import validate_url
 
-# Constantes de couleurs ANSI 256 / 24-bit TrueColor
 RESET   = "\033[0m"
 BOLD    = "\033[1m"
 DIM     = "\033[2m"
@@ -29,7 +28,7 @@ MAGENTA  = "\033[38;5;201m"
 DARK_GREY = "\033[38;5;243m"
 WHITE    = "\033[37m"
 
-# Couleurs classiques (mappées sur la palette premium)
+
 RED    = CRIMSON
 GREEN  = EMERALD
 YELLOW = GOLD
@@ -121,7 +120,6 @@ def print_config(args) -> None:
         print(f"    {c(WHITE, 'Nuclei Args')}  : {c(CYAN, args.nuclei_args)}")
 
 
-# Menu 
 
 def print_menu() -> None:
     items = [
@@ -199,7 +197,7 @@ def run_action(ws, action_key: str) -> int:
         paths = Reporter.generate_all(ws.findings, report_key)
         print_report_paths(paths)
 
-        # Code de sortie CI/CD : 1 si au moins un finding critical ou high
+     
         critical_count = sum(
             1 for f in ws.findings
             if f.get("severity", "").lower() in ("critical", "high")
@@ -213,7 +211,7 @@ def run_action(ws, action_key: str) -> int:
         return 0
 
 
-# Boucle principale
+
 
 def menu_loop(ws, url: str) -> int:
     """Retourne le code de sortie le plus grave observé pendant la session."""
@@ -267,7 +265,6 @@ def menu_loop(ws, url: str) -> int:
     return worst_exit
 
 
-# Parsing des arguments CLI
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
