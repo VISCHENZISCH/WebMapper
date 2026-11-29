@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
 # coding:utf-8
-"""
-Formatter - convertit la liste de findings unifiés pour les exports.
-"""
-
 
 class ResultFormatter:
 
@@ -23,7 +19,7 @@ class ResultFormatter:
             "evidence": str,
           }
         """
-        # Tri : du plus critique au moins critique
+      
         sorted_findings = sorted(
             findings,
             key=lambda f: ResultFormatter.SEVERITY_ORDER.get(
@@ -31,7 +27,6 @@ class ResultFormatter:
             ),
         )
 
-        # Compteurs par sévérité
         counts = {"critical": 0, "high": 0, "medium": 0, "low": 0, "info": 0}
         for f in sorted_findings:
             sev = f.get("severity", "info").lower()
